@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+$blue: #0084ff;
+$bg: #f0f2f5;
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', sans-serif; background: $bg; }
+
+.chat-layout {
+  display: flex;
+  max-width: 1100px;
+  height: 90vh;
+  margin: 5vh auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+
+  .main-chat {
+    flex: 3; display: flex; flex-direction: column; border-right: 1px solid #eee;
+
+    .header { padding: 15px 20px; border-bottom: 1px solid #eee; h2 { margin: 0; color: $blue; } }
+
+    .messages-area {
+      flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+
+      .msg-row {
+        display: flex; flex-direction: column; max-width: 70%;
+        .name { font-size: 11px; color: #65676b; margin-bottom: 2px; }
+        .bubble { padding: 10px 16px; border-radius: 18px; font-size: 14px; line-height: 1.4; }
+
+        &.me {
+          align-self: flex-end; .name { text-align: right; }
+          .bubble { background: $blue; color: #fff; border-bottom-right-radius: 4px; }
+        }
+        &.other {
+          align-self: flex-start;
+          .bubble { background: #e4e6eb; color: #000; border-bottom-left-radius: 4px; }
+        }
+        &.sys {
+          align-self: center; max-width: 100%;
+          .bubble { background: transparent; color: #888; font-size: 12px; font-style: italic; }
+        }
+      }
+    }
+
+    .input-footer {
+      padding: 20px; border-top: 1px solid #eee;
+      form {
+        display: flex; gap: 10px;
+        input[type="text"] { 
+          flex: 1; padding: 12px 18px; border-radius: 25px; 
+          border: 1px solid #ddd; background: #f0f2f5; outline: none;
+          &:focus { border-color: $blue; }
+        }
+        input[type="submit"] { 
+          background: $blue; color: #fff; border: none; 
+          padding: 0 25px; border-radius: 25px; cursor: pointer; font-weight: 600; 
+        }
+      }
+    }
+  }
+
+  .sidebar {
+    flex: 1; padding: 20px; background: #fff;
+    h3 { font-size: 16px; color: #65676b; margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .user-item {
+      display: flex; align-items: center; padding: 10px 0; font-weight: 600; font-size: 14px;
+      .online-dot { width: 10px; height: 10px; background: #31a24c; border-radius: 50%; margin-right: 12px; }
+    }
+  }
+}
+
+.login-wrapper {
+  display: flex; justify-content: center; align-items: center; height: 100vh;
+  .login-box {
+    background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; width: 350px;
+    .react-logo { height: 90px; margin-bottom: 25px; animation: spin 20s linear infinite; }
+    h1 { font-size: 24px; color: #1c1e21; margin-bottom: 25px; }
+    form { 
+      display: flex; flex-direction: column; gap: 12px; 
+      input { padding: 14px; border-radius: 10px; border: 1px solid #ddd; font-size: 15px; }
+      input[type="submit"] { background: $blue; color: #fff; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    }
+  }
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+
+    .emoji-container {
+        position: absolute;
+        bottom: 70px; 
+        right: 0;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border-radius: 10px;
+    }
+
+    .input-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        background: #f0f2f5;
+        padding: 5px 10px;
+        border-radius: 25px;
+
+        input[type="text"] {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .emoji-trigger {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            order: 2;
+        }
+
+        .submit-btn {
+            order: 3;
+            background: #0084ff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            &:hover { background: #0073e6; }
+        }
+    }
+}
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
